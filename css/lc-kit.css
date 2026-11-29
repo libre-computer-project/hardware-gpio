@@ -1,4 +1,4 @@
-/* lc-kit 1 sha256:a7a3ab5e59e4961fccd9a7aa596e9d2a4f72d52913530e20eeb98b5a4cabcb36 */
+/* lc-kit 1 sha256:5af035eb708892e273fc499bec3fcc62c65ae5d953cfbdaf97f40418f462506a */
 /* Libre Computer hardware-tool shell — shared by the GPIO pinout, the board
    layout viewer and the power tree.
  *
@@ -304,9 +304,66 @@ a.lc-site:focus-visible {
   border-radius: 3px;
 }
 
+/* A section that is a menu (Learn: Docs, Education), a <details> written by
+   sync.py so it opens with no script; lc-kit.js closes it on a click outside
+   or Escape. Its summary reads as the bar's other links; its items drop down
+   in a panel, or, on a phone, where the bar is a sideways-scrolling row that
+   would clip a panel, follow it in the row. */
+.lc-menu { position: relative; display: inline-block; white-space: nowrap; }
+.lc-menu > summary {
+  list-style: none;
+  cursor: pointer;
+  color: var(--text-dim);
+}
+.lc-menu > summary::-webkit-details-marker { display: none; }
+.lc-menu > summary::after { content: "\25BE"; margin-left: 3px; font-size: 10px; }
+.lc-menu > summary:hover { color: var(--accent); }
+.lc-menu > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+.lc-menu > summary[aria-current] { color: var(--text); font-weight: 600; }
+.lc-menu-list {
+  position: absolute;
+  top: 100%;
+  left: -10px;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  min-width: 9rem;
+  margin-top: 6px;
+  padding: 6px;
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+.lc-menu-list a { padding: 6px 10px; border-radius: 4px; color: var(--text-dim); }
+.lc-menu-list a:hover { background: var(--bg-sunken); color: var(--accent); text-decoration: none; }
+.lc-menu-list a[aria-current] { color: var(--text); font-weight: 600; }
+@media (max-width: 819.98px) {
+  /* a <details> lays its content out as a block under the summary; in the
+     sideways row the items follow the summary on the same line instead */
+  .lc-menu { display: inline-flex; align-items: baseline; }
+  .lc-menu::details-content { display: contents; }
+  .lc-menu > summary { display: inline-block; padding: 10px 0; line-height: 20px; }
+  .lc-menu-list {
+    position: static;
+    display: inline-flex;
+    flex-direction: row;
+    gap: 10px;
+    min-width: 0;
+    margin: 0 0 0 10px;
+    padding: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+  }
+  .lc-menu-list a { padding: 10px 0; line-height: 20px; border-radius: 0; }
+}
+
 /* Separator drawn rather than typed, so it is not read out as a word and not
    selected when the visitor copies the heading. */
-.lc-site + .lc-site::before {
+.lc-site + .lc-site::before,
+.lc-menu + .lc-site::before,
+.lc-site + .lc-menu > summary::before {
   content: "";
   display: inline-block;
   width: 1px;
@@ -757,7 +814,10 @@ html.lc-embed .lc-page-note { display: none; }
   color: var(--text-dim);
 }
 .lc-table tbody th { font-weight: 600; }
-.lc-table-scroll { overflow-x: auto; }
+/* position: relative makes the box the containing block of the absolutely
+   positioned .lc-vh labels in its cells; without it they escape the scroll
+   box and widen the whole page on a phone. */
+.lc-table-scroll { overflow-x: auto; position: relative; }
 
 /* The small dim uppercase label: a panel heading, a column title, a
    section kicker -- the same voice as .lc-panel h3 and a table's header. */

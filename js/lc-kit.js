@@ -1,4 +1,4 @@
-/* lc-kit 1 sha256:abdd2aa506af7fce9d6f21ded1de41930cd7d7bbe6ffb5efe0ef587678ab3f51 */
+/* lc-kit 1 sha256:731b7768a92b68f66dff25ec3df6e20107fe396f479de8660fdb4cad87baa0ed */
 /* Libre Computer hardware-tool shell — theme and chrome, shared by the GPIO
  * pinout, the board layout viewer, the power tree and the sites that took the
  * same look.
@@ -151,10 +151,33 @@ function mountEmbed() {
   }, true);
 }
 
+/* The bar's menus (sync.py NAV: Learn): a <details> opens and closes itself;
+   this closes one on a click outside it or on Escape, and keeps one open at a
+   time. */
+function mountMenus() {
+  const menus = [...document.querySelectorAll("details.lc-menu")];
+  if (!menus.length) return;
+  for (const m of menus) {
+    m.addEventListener("toggle", () => {
+      if (m.open) for (const o of menus) if (o !== m) o.open = false;
+    });
+  }
+  document.addEventListener("click", (e) => {
+    for (const m of menus) if (m.open && !m.contains(e.target)) m.open = false;
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    for (const m of menus) {
+      if (m.open) { m.open = false; m.querySelector("summary")?.focus(); }
+    }
+  });
+}
+
 export function mountShell({ themeButton = true } = {}) {
   applyTheme();
   mountSiteSwitch();
   showCurrentEntries();
+  mountMenus();
 
   // Follow the OS while the choice is auto, including a mid-visit change.
   window
