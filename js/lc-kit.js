@@ -1,4 +1,4 @@
-/* lc-kit 1 sha256:731b7768a92b68f66dff25ec3df6e20107fe396f479de8660fdb4cad87baa0ed */
+/* lc-kit 1 sha256:ec1af3eedfb97f86270ccac6df0a152c4c2da18c93322b1ce497373c7c0f25d6 */
 /* Libre Computer hardware-tool shell — theme and chrome, shared by the GPIO
  * pinout, the board layout viewer, the power tree and the sites that took the
  * same look.
@@ -157,11 +157,36 @@ function mountEmbed() {
 function mountMenus() {
   const menus = [...document.querySelectorAll("details.lc-menu")];
   if (!menus.length) return;
+  /* Narrow (lc-kit.css): the panel is placed against the bar, not the menu,
+     so the scrolling row cannot clip it; put it under the summary, inside
+     the screen. */
+  const place = (m) => {
+    const list = m.querySelector(".lc-menu-list");
+    if (!list) return;
+    if (getComputedStyle(m).position !== "static") {
+      list.style.removeProperty("--lc-menu-x");
+      list.style.removeProperty("--lc-menu-y");
+      return;
+    }
+    const cb = list.offsetParent;
+    if (!cb) return;
+    const s = m.querySelector("summary").getBoundingClientRect();
+    const c = cb.getBoundingClientRect();
+    const maxX = Math.max(8, Math.min(c.width, innerWidth - c.left) - list.offsetWidth - 8);
+    list.style.setProperty("--lc-menu-x", `${Math.round(Math.min(Math.max(8, s.left - c.left - 12), maxX))}px`);
+    list.style.setProperty("--lc-menu-y", `${Math.round(s.bottom - c.top + 2)}px`);
+  };
+  const closeAll = () => { for (const m of menus) m.open = false; };
   for (const m of menus) {
     m.addEventListener("toggle", () => {
-      if (m.open) for (const o of menus) if (o !== m) o.open = false;
+      if (!m.open) return;
+      for (const o of menus) if (o !== m) o.open = false;
+      place(m);
     });
   }
+  // the summary moves when the row scrolls or the window changes: close rather than float loose
+  for (const row of document.querySelectorAll(".lc-sites")) row.addEventListener("scroll", closeAll, { passive: true });
+  addEventListener("resize", closeAll);
   document.addEventListener("click", (e) => {
     for (const m of menus) if (m.open && !m.contains(e.target)) m.open = false;
   });

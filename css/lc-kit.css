@@ -1,4 +1,4 @@
-/* lc-kit 1 sha256:5af035eb708892e273fc499bec3fcc62c65ae5d953cfbdaf97f40418f462506a */
+/* lc-kit 1 sha256:5bf56ead9523a6b829f4df6f4c835a0501d96d4dfd34150b84e45512bfac608c */
 /* Libre Computer hardware-tool shell — shared by the GPIO pinout, the board
    layout viewer and the power tree.
  *
@@ -307,8 +307,7 @@ a.lc-site:focus-visible {
 /* A section that is a menu (Learn: Docs, Education), a <details> written by
    sync.py so it opens with no script; lc-kit.js closes it on a click outside
    or Escape. Its summary reads as the bar's other links; its items drop down
-   in a panel, or, on a phone, where the bar is a sideways-scrolling row that
-   would clip a panel, follow it in the row. */
+   in a floating panel at every width and never widen or heighten the bar. */
 .lc-menu { position: relative; display: inline-block; white-space: nowrap; }
 .lc-menu > summary {
   list-style: none;
@@ -330,33 +329,24 @@ a.lc-site:focus-visible {
   min-width: 9rem;
   margin-top: 6px;
   padding: 6px;
-  background: var(--bg-raised);
+  background: var(--bg);
   border: 1px solid var(--border);
   border-radius: 8px;
-  box-shadow: var(--shadow);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, .14);
 }
-.lc-menu-list a { padding: 6px 10px; border-radius: 4px; color: var(--text-dim); }
+.lc-menu-list a { padding: 8px 10px; border-radius: 4px; color: var(--text-dim); }
 .lc-menu-list a:hover { background: var(--bg-sunken); color: var(--accent); text-decoration: none; }
 .lc-menu-list a[aria-current] { color: var(--text); font-weight: 600; }
+/* Narrow: the links are one sideways-scrolling row (overflow: auto), which
+   would clip a panel anchored inside it. So the menu stops being the panel's
+   containing block and the panel is placed against the bar instead, which
+   the row does not clip; lc-kit.js sets --lc-menu-x / --lc-menu-y to put it
+   under the summary (without script it opens at the bar's left edge). */
 @media (max-width: 819.98px) {
-  /* a <details> lays its content out as a block under the summary; in the
-     sideways row the items follow the summary on the same line instead */
-  .lc-menu { display: inline-flex; align-items: baseline; }
-  .lc-menu::details-content { display: contents; }
+  .lc-menu { position: static; }
   .lc-menu > summary { display: inline-block; padding: 10px 0; line-height: 20px; }
-  .lc-menu-list {
-    position: static;
-    display: inline-flex;
-    flex-direction: row;
-    gap: 10px;
-    min-width: 0;
-    margin: 0 0 0 10px;
-    padding: 0;
-    background: none;
-    border: 0;
-    box-shadow: none;
-  }
-  .lc-menu-list a { padding: 10px 0; line-height: 20px; border-radius: 0; }
+  .lc-menu-list { top: var(--lc-menu-y, 100%); left: var(--lc-menu-x, 16px); margin-top: 0; }
+  .lc-menu-list a { padding: 11px 12px; }
 }
 
 /* Separator drawn rather than typed, so it is not read out as a word and not
