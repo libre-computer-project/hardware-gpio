@@ -57,6 +57,12 @@ body { font-size: 15px; }
 
 /* (the top bar is sticky in the kit, on every site) */
 .lc-footer { position: sticky; bottom: 0; z-index: 10; }
+/* ...but not on a phone, for the same reason the bar scrolls away there: the
+   footer wraps to five lines (137px of an 844px screen) and pinned it hid the
+   pin table under it. */
+@media (max-width: 699.98px) {
+  .lc-footer { position: static; }
+}
 
 /* ---- layout ---- */
 
