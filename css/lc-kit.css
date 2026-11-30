@@ -1,4 +1,4 @@
-/* lc-kit 1 sha256:5bf56ead9523a6b829f4df6f4c835a0501d96d4dfd34150b84e45512bfac608c */
+/* lc-kit 1 sha256:74ec8d3224beaaf22c991331dd63dd91928e074af7d152e6713c76cdd18ef680 */
 /* Libre Computer hardware-tool shell — shared by the GPIO pinout, the board
    layout viewer and the power tree.
  *
@@ -14,11 +14,17 @@
  * a stylesheet that loses its media query should degrade to the more legible
  * of the two.
  *
- * The values are libre.computer's own (its css/style.css tokens: --bg, --card,
- * --border, --fg, --muted, --prose-link, --field-border), in both themes,
- * because these tools open inside its product pages: a tool in a neutral grey
- * frame on a slate page read as a different site. A change to that palette is
- * made there and copied here.
+ * ONE TOKEN SET. These are the only definitions of the shared colours, type
+ * and focus ring on every Libre Computer site, libre.computer included: its
+ * css/style.css loads after this file and reads these names (it used to keep
+ * its own --fg, --muted, --card, --blue-3 ... with the same values; they
+ * map to --text, --text-dim, --bg-raised, --accent here and are gone there).
+ * A change to the palette is made here and synced.
+ *
+ * TYPE. Montserrat, libre.computer's face, served by each site itself
+ * (sync.py copies the woff2 files into the site's fonts/, beside css/), so no
+ * page fetches a font from another origin. Page text is 16px; the title bar
+ * keeps its own smaller size.
  *
  * WHAT BELONGS HERE. The shell and nothing else: page frame, top bar, brand,
  * the controls slot, notices, footer, form controls, focus, and the theme
@@ -30,10 +36,84 @@
  * run tools/lc-ui-kit/sync.py; a hand-edit here fails each site's CI.
  */
 
+/* Two files per weight (libre.computer's own, copied by sync.py into each
+   site's fonts/). Montserrat-<w>.woff2 is subset to Latin, what every English
+   page needs; Montserrat-<w>-ext.woff2 is the rest of the font (Latin
+   Extended, Cyrillic), fetched only by a page that has one of its characters
+   (unicode-range). The URLs are relative to this file (css/lc-kit.css), so
+   each site serves its own copy. */
+@font-face {
+  font-family: "Montserrat";
+  font-weight: 400;
+  src: url("../fonts/Montserrat-Regular.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2190-2193, U+2212, U+2215, U+25B6, U+25C0, U+FEFF, U+FFFD, U+045E;
+}
+@font-face {
+  font-family: "Montserrat";
+  font-weight: 500;
+  src: url("../fonts/Montserrat-Medium.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2190-2193, U+2212, U+2215, U+25B6, U+25C0, U+FEFF, U+FFFD, U+045E;
+}
+@font-face {
+  font-family: "Montserrat";
+  font-weight: 600;
+  src: url("../fonts/Montserrat-SemiBold.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2190-2193, U+2212, U+2215, U+25B6, U+25C0, U+FEFF, U+FFFD, U+045E;
+}
+@font-face {
+  font-family: "Montserrat";
+  font-weight: 700;
+  src: url("../fonts/Montserrat-Bold.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2190-2193, U+2212, U+2215, U+25B6, U+25C0, U+FEFF, U+FFFD, U+045E;
+}
+@font-face {
+  font-family: "Montserrat";
+  font-weight: 400;
+  src: url("../fonts/Montserrat-Regular-ext.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+0100-0130, U+0132-0151, U+0154-024F, U+0300-0303, U+0305-0307, U+0309-0328, U+032A-036F, U+0400-045D, U+045F-04FF, U+1E00-1EFF, U+20A0-20AB, U+20AD-20CF;
+}
+@font-face {
+  font-family: "Montserrat";
+  font-weight: 500;
+  src: url("../fonts/Montserrat-Medium-ext.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+0100-0130, U+0132-0151, U+0154-024F, U+0300-0303, U+0305-0307, U+0309-0328, U+032A-036F, U+0400-045D, U+045F-04FF, U+1E00-1EFF, U+20A0-20AB, U+20AD-20CF;
+}
+@font-face {
+  font-family: "Montserrat";
+  font-weight: 600;
+  src: url("../fonts/Montserrat-SemiBold-ext.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+0100-0130, U+0132-0151, U+0154-024F, U+0300-0303, U+0305-0307, U+0309-0328, U+032A-036F, U+0400-045D, U+045F-04FF, U+1E00-1EFF, U+20A0-20AB, U+20AD-20CF;
+}
+@font-face {
+  font-family: "Montserrat";
+  font-weight: 700;
+  src: url("../fonts/Montserrat-Bold-ext.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+0100-0130, U+0132-0151, U+0154-024F, U+0300-0303, U+0305-0307, U+0309-0328, U+032A-036F, U+0400-045D, U+045F-04FF, U+1E00-1EFF, U+20A0-20AB, U+20AD-20CF;
+}
+
 :root {
   color-scheme: light;
-  /* one monospace stack for every site (pad names, addresses, code, keys) */
+  /* the page face and one monospace stack for every site (pad names,
+     addresses, code, keys) */
+  --font: "Montserrat", Verdana, Arial, Helvetica, sans-serif;
   --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  /* Type scale: eight steps on the 16px page base (libre.computer's). */
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-md: 1.125rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: 1.5rem;
+  --fs-2xl: 1.75rem;
+  --fs-3xl: 2.25rem;
 
   --bg: #ffffff;
   --bg-raised: #f8fafc;
@@ -52,9 +132,31 @@
      and lightens on the dark ground below. Same two shades libre.computer
      uses, and for the same contrast reason. */
   --accent: #0077b0;
+  /* Accent as a FILL with white ink on it (the primary button, an active
+     tab): white on brand blue #00a0e9 is 2.91:1 and fails in both themes,
+     so the fill is the darker shade everywhere, 4.92:1. */
+  --accent-fill: #0077b0;
+  --on-accent: #ffffff;
+  /* a link's hover: darker on the light ground, lighter on the dark */
+  --accent-hover: #005a85;
   --brass: #8a6a10;
   --warn: #b45309;
   --danger: #b42318;
+
+  /* The footer is navy in both themes (libre.computer's). Its text 6.96:1,
+     its links and headings 14.5:1 on #0f172a; the hover is brand blue,
+     6.13:1. The dark theme's ground is the darker slate, the same ratios
+     or better. */
+  --footer-bg: #0f172a;
+  --footer-fg: #94a3b8;
+  --footer-link: #e2e8f0;
+  --footer-accent: #00a0e9;
+
+  /* The one keyboard focus ring (WCAG 2.4.7), on every control of every
+     site: the accent, 3:1 or better on both grounds; the footer redraws it
+     in its own accent. */
+  --focus-ring: 2px solid var(--accent);
+  --focus-offset: 2px;
 
   --shadow: 0 1px 2px rgba(15, 23, 42, .06), 0 1px 3px rgba(15, 23, 42, .04);
 }
@@ -70,6 +172,8 @@ html.dark {
   --text: #e2e8f0;
   --text-dim: #94a3b8;       /* 6.96:1 on --bg, 5.71:1 on --bg-raised */
   --accent: #00a0e9;         /* 6.13:1 on --bg, 5.02:1 on --bg-raised */
+  --accent-hover: #90dfff;
+  --footer-bg: #020617;
   --brass: #c9a227;
   --warn: #f76b15;
   --danger: #f5a3a6;
@@ -95,7 +199,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font: 14px/1.45 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font: 16px/1.5 var(--font);
 }
 
 a { color: var(--accent); text-decoration: none; }
@@ -104,9 +208,58 @@ a:hover { text-decoration: underline; }
 /* Monospace text in the one stack (zero specificity: a site's own rule wins) */
 :where(code, kbd, samp, pre) { font-family: var(--mono); }
 
-:where(button, select, input, a, [role="button"][tabindex]):focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 1px;
+/* The focus ring, once: zero specificity, so a site that draws a field's
+   focus its own way (a search box's inner outline) still wins. */
+:where(button, select, input, textarea, summary, a, [tabindex]):focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+  border-radius: 3px;
+}
+
+/* ---- buttons ---------------------------------------------------------- */
+
+/* libre.computer's button: 8px corners, semibold, the accent fill with white
+   ink (4.92:1); the outlined one is the accent's ring and ink on the page
+   ground. A small one for a control inside text or a table (the docs' "Show
+   here", a code block's copy). */
+.lc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4em;
+  padding: .75rem 1.25rem;
+  border: 2px solid var(--accent-fill);
+  border-radius: 8px;
+  background: var(--accent-fill);
+  color: var(--on-accent);
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .15s ease, background-color .15s ease;
+}
+.lc-btn:hover { transform: scale(1.03); text-decoration: none; }
+.lc-btn-outline {
+  background: transparent;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.lc-btn-outline:hover,
+.lc-btn-outline[aria-expanded="true"] {
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+.lc-btn-sm {
+  padding: .2rem .65rem;
+  border-width: 1px;
+  border-radius: 8px;
+  font-size: var(--fs-sm);
+  min-height: 24px;
+}
+.lc-btn[disabled] { opacity: .55; cursor: default; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .lc-btn { transition: none; }
+  .lc-btn:hover { transform: none; }
 }
 
 /* ---- top bar ---------------------------------------------------------- */
@@ -298,11 +451,6 @@ html.dark {
   font-weight: 600;
 }
 a.lc-site:hover { color: var(--accent); text-decoration: none; }
-a.lc-site:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-  border-radius: 3px;
-}
 
 /* A section that is a menu (Learn: Docs, Education), a <details> written by
    sync.py so it opens with no script; lc-kit.js closes it on a click outside
@@ -317,7 +465,6 @@ a.lc-site:focus-visible {
 .lc-menu > summary::-webkit-details-marker { display: none; }
 .lc-menu > summary::after { content: "\25BE"; margin-left: 3px; font-size: 10px; }
 .lc-menu > summary:hover { color: var(--accent); }
-.lc-menu > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
 .lc-menu > summary[aria-current] { color: var(--text); font-weight: 600; }
 .lc-menu-list {
   position: absolute;
@@ -375,11 +522,6 @@ a.lc-site:focus-visible {
 .lc-board-links[hidden] { display: none; }
 .lc-board-links a { color: var(--text-dim); white-space: nowrap; }
 .lc-board-links a:hover { color: var(--accent); text-decoration: none; }
-.lc-board-links a:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-  border-radius: 3px;
-}
 @media (max-width: 819.98px) {
   .lc-board-links a { display: inline-block; padding: 10px 0; line-height: 20px; }
 }
@@ -412,11 +554,6 @@ a.lc-site:focus-visible {
 .lc-subnav a { color: var(--text-dim); white-space: nowrap; }
 .lc-subnav a:hover { color: var(--accent); text-decoration: none; }
 .lc-subnav a[aria-current] { color: var(--text); font-weight: 600; }
-.lc-subnav a:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-  border-radius: 3px;
-}
 .lc-subnav-label {
   font-size: 11px;
   font-weight: 700;
@@ -445,23 +582,18 @@ a.lc-site:focus-visible {
   letter-spacing: .06em;
 }
 .lc-subnav a[aria-current="page"] { color: var(--text); font-weight: 600; }
-/* A phone: one sideways-scrolling row, not a wrap of single links. */
+/* Narrow: the row WRAPS, so every view of the board and every tool of the
+   family is on screen at 390px. It used to be one sideways-scrolling row with
+   the scrollbar hidden, 1,140px of board menu in a 390px phone, and a view
+   past the edge had no cue that it was there. A link keeps a 36px tall
+   target; a group's label stays with its first link. */
 @media (max-width: 819.98px) {
-  .lc-subnav-sites { flex-wrap: nowrap; }
-  .lc-crumbs { flex: none; padding: 10px 0; }
-  .lc-board-group { flex: none; }
-  .lc-subnav {
-    flex-wrap: nowrap;
-    padding-top: 0;
-    padding-bottom: 0;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-  .lc-subnav::-webkit-scrollbar { display: none; }
-  .lc-subnav a { display: inline-block; padding: 10px 0; line-height: 20px; }
-  .lc-subnav-label,
-  .lc-subnav-sites,
-  .lc-subnav-pages { flex: none; }
+  .lc-subnav { padding-top: 2px; padding-bottom: 4px; row-gap: 0; }
+  .lc-subnav-sites { column-gap: 14px; row-gap: 0; }
+  .lc-crumbs { padding: 6px 0 2px; }
+  .lc-board-group { flex-wrap: wrap; column-gap: 12px; row-gap: 0; }
+  .lc-subnav a { display: inline-block; padding: 8px 0; line-height: 20px; }
+  .lc-subnav-pages { margin-left: 0; flex-wrap: wrap; column-gap: 14px; }
 }
 
 /* A pill for a state the visitor should not have to infer, e.g. that the board
@@ -576,7 +708,6 @@ html.lc-embed .lc-topbar { position: static; padding: 6px 12px; }
   white-space: nowrap;
 }
 .lc-embed-open:hover { border-color: var(--text-dim); text-decoration: none; }
-.lc-embed-open:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* ---- theme button ------------------------------------------------------ */
 
@@ -714,27 +845,36 @@ html.lc-embed .lc-topbar { position: static; padding: 6px 12px; }
 
 /* The same footer on every site (sync.py FOOTER): the sections, the social
    accounts, the company. */
+/* Navy in both themes, libre.computer's footer. Every link is at least 24px
+   tall (WCAG 2.5.8), on a phone as on a desktop. */
 .lc-footer {
   flex: none;
-  padding: 7px 16px;
-  background: var(--bg-raised);
-  border-top: 1px solid var(--border);
-  font-size: 12px;
-  color: var(--text-dim);
+  padding: 16px 16px 14px;
+  background: var(--footer-bg);
+  color: var(--footer-fg);
+  font-size: var(--fs-sm);
 }
-.lc-footer p { margin: 2px 0 0; }
-.lc-footer a { color: var(--text-dim); }
-.lc-footer a:hover { color: var(--accent); }
-.lc-footer-links a { white-space: nowrap; }
+.lc-footer p { margin: 6px 0 0; }
+.lc-footer a { color: var(--footer-link); }
+.lc-footer a:hover { color: var(--footer-accent); }
+.lc-footer :focus-visible { outline-color: var(--footer-accent); }
+.lc-footer-links a,
+.lc-footer-social a,
+.lc-footer-company a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  white-space: nowrap;
+}
 /* Its four groups (Boards, Developers, Learn, Company), side by side. */
-.lc-footer-links { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-bottom: 4px; }
-.lc-footer-group { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
+.lc-footer-links { display: flex; flex-wrap: wrap; gap: 6px 32px; margin-bottom: 6px; }
+.lc-footer-group { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; }
 .lc-footer-head {
-  font-size: 11px;
+  font-size: var(--fs-xs);
   font-weight: 700;
   letter-spacing: .06em;
   text-transform: uppercase;
-  color: var(--text);
+  color: var(--footer-fg);
 }
 
 /* A tool's front page: what the tool shows and every board's own page, in
@@ -765,6 +905,8 @@ html.lc-embed .lc-page-note { display: none; }
   border-right: 1px solid var(--border);
   overflow-y: auto;
   padding: 12px;
+  /* a tool's control panel is dense chrome, not page text */
+  font-size: 14px;
 }
 
 .lc-panel h3 {
