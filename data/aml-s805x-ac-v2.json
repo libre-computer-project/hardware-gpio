@@ -431,7 +431,7 @@
        "value": 1,
        "reg": "0xc88344c8",
        "register": "REG6",
-       "flag": "not observed on silicon: with reg6[22] set, GPIOH_7 still follows its GPIO output (two-polarity takeover test); what the bit selects was not measured (hypothesis: an input select that leaves the pad driver alone)"
+       "flag": "not observed on silicon: with reg6[22] set, GPIOH_7 still follows its GPIO output, and reg6[22] releases GPIOH_8 instead; reg6[21] releases GPIOH_7 (two-polarity takeover tests)"
       },
       {
        "name": "TSIN_B_D0",
@@ -573,7 +573,8 @@
        "width": 1,
        "value": 1,
        "reg": "0xc88344c8",
-       "register": "REG6"
+       "register": "REG6",
+       "flag": "not observed on silicon: with reg6[21] set, GPIOH_8 still follows its GPIO output, and reg6[21] releases GPIOH_7 instead; reg6[22] releases GPIOH_8 (two-polarity takeover tests)"
       },
       {
        "name": "TSIN_B_SOP",
