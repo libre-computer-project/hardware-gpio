@@ -6,7 +6,7 @@ WHERE was, until this module, an artefact of map order and CSS column packing --
 it told the reader nothing. This reads the real placement out of the board's own
 layout data so the diagram can be arranged as a board view.
 
-The standard of proof is the one `DUAL_ROW_HEADERS` in gen-pinout-data.py sets
+The standard of proof is the one `dual_row_headers` in presentation.json sets
 for row count: a claim about a connector's physical arrangement is made only
 from that board's own CAD data, never inferred. Drawing a 1xN as 2xN invents a
 rail the board does not have; drawing a header at the wrong end of the board
@@ -309,7 +309,7 @@ def parts(path):
 #          below by requiring every part's origin to land on a pad.
 #   board  The board rectangle inside that panel, read off the outline layer.
 #
-# Both are quoted in the generator's PCB_LAYOUT entry with the file they came
+# Both are quoted in the board's presentation.json `layout` entry with the file they came
 # from, and both are CHECKED here rather than trusted: a wrong `frame` puts the
 # origins on bare laminate and every header fails to seed.
 
@@ -354,7 +354,7 @@ def archive_member(spec):
 
 def placements(data):
     """-> {designator: {"x","y","rot","pins","layer"}} from a PADS pick-and-place
-    .xlsx. Read straight out of the OOXML (a zip of XML) so the generator needs
+    .xlsx. Read straight out of the OOXML (a zip of XML) so the build needs
     no spreadsheet library: columns are found by their own header row rather
     than by position, since that is what the file states."""
     ns = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"

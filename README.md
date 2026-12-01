@@ -56,8 +56,8 @@ and classes only (no pinmux or electricals).
 **The 40-pin header comes first on every board that has one.** It is the
 connector the page exists for, and on all thirteen boards that carry one the
 wiring map happens to list it first anyway — which made the right answer depend
-on a file we do not own. `order_headers()` in the generator states it as a rule
-instead, so a map that ever reorders its stanzas cannot quietly demote it. It
+on a file we do not own. The data's build states it as a rule instead
+(`header_order` in `tools/presentation.json`), so a map that ever reorders its stanzas cannot quietly demote it. It
 counts pin *positions*, not map rows: a pin wired to two SoC lines is two rows
 and still one position on the connector.
 
@@ -91,7 +91,7 @@ overlapping spans, so the tracks are a fact about the board rather than a
 threshold someone tuned.
 
 **Placement is held to the same standard of proof as row count** (see
-`DUAL_ROW_HEADERS` in the generator). A header's position comes from its own
+`dual_row_headers` in `tools/presentation.json`). A header's position comes from its own
 reference designator in that board's layout export — never from a product
 photo, a sibling revision, or the designator's number. And a board is placed
 only when *every* header the wiring map lists is found: a board view missing one
@@ -236,7 +236,7 @@ unplaced row and look exactly like a deliberate omission.
 | 🟡 Renegade Elite (`roc-rk3399-pc`) | J6, J15, J20 · J1, J12, J21 · J13 | **owner-directed, not measured** | Board owner, 2026-08-08: "the 40P header should always be first. for ROC-RK3399-PC, it should display similar like how it's laid out on the left/right side with the 6 pin then the 30 pin headers on each side. the 3P uart header can go on the bottom." Which connectors share a side is not in that direction and no export places this board (below), so the pairing follows the V1.1-A schematic's own grouping — `J12`+`J21` are one M.2 NGFF interface drawn side by side under a single label, `J15`+`J20` are the two connectors the product specification calls the 30-pin GPIO headers. J16, the SPI-NOR programming footprint, is not fitted on production boards and is not in the pinout |
 | 🟡 Tritium H3 / H5 | — | shape rule, **not a placement** | The DXF places 7J1 (40 pads, board 84.000 × 56.000 mm), but 2J3 is in neither the top nor the bottom export, so one of two headers has no position. Nothing else in the directory carries placement: the two `.dwg` are unreadable (below) and `ALL-H3-CC-V1.0A Headers.xlsx` is a pin table, not coordinates. Each is 40 pins + one 3-pin header, so both are *drawn* 7J1 left / 2J3 right by the owner's 40-pin-header rule (above) — which is a default for that shape, not a claim about where 2J3 sits |
 | 🔴 Renegade Elite — *placement* | — | — | No layout export for *this* board, which is why the row above is an arrangement and not a placement. `rk3399-silkscreen-{top,bottom}.pdf` are filed under `roc-rk3399-pc-v2/` beside a v1.2A schematic and changelog, so they are the later board's plots — and they are CAM350 vector output regardless: 5404 stroked paths, zero text elements and zero images after `pdftocairo -svg`, so the designators cannot be read as text. Needs a DXF/ODB++/IPC-2581 export, or the layout in `ROC_3399_ACC_V1.0_180619.rar` (a git-LFS pointer whose object is not fetched) |
-| 🟡 Das Frite, Sweet Potato, Das Potato, Alta, Solitude (V1.0C) | 7J1 · the rest | measured, **but drawn by the 40-pin rule** | Each from its own ODB++ export, the `pcb_view.py` JSON the layout site is built from (`odb` in `PCB_LAYOUT`): every header from its own component record and the pads under it, and placed only when the pads, the record's pin count and the wiring map's pins all agree. Alta and Solitude are one PCB whose CAD names the 40-pin header **7J2** where the schematic and the wiring map say 7J1 (`cad_name`). Sweet Potato and Das Potato take Le Potato's `orient: 180`. The V0.1 Alta and Solitude have no export and are not placed |
+| 🟡 Das Frite, Sweet Potato, Das Potato, Alta, Solitude (V1.0C) | 7J1 · the rest | measured, **but drawn by the 40-pin rule** | Each from its own ODB++ export, the `pcb_view.py` JSON the layout site is built from (an `odb` entry in `layout` in `tools/presentation.json`): every header from its own component record and the pads under it, and placed only when the pads, the record's pin count and the wiring map's pins all agree. Alta and Solitude are one PCB whose CAD names the 40-pin header **7J2** where the schematic and the wiring map say 7J1 (`cad_name`). Sweet Potato and Das Potato take Le Potato's `orient: 180`. The V0.1 Alta and Solitude have no export and are not placed |
 | 🟡 Renegade (`roc-rk3328-cc`) | J1 · J21, J22 | measured from a **drawing**, drawn by the 40-pin rule | The V1.3-B layout-site JSON, read from the vendor's vector PDF assembly drawing: designators and drawn pads, millimetres scaled from J1's 2.54 mm pitch. A weaker measurement than a CAD export, and the source line says so. Das Renegade (V2) is not placed |
 | ⚪ everything else | — | — | No mechanical or layout export in the tree |
 
@@ -248,25 +248,22 @@ tools/pcb_layout.py <file.dxf> [designator ...]
 ```
 
 Reading a fab package needs `unrar` (the packages are RARs holding a second RAR
-of gerbers). **A host that cannot read a board's layout source stops the run**,
+of gerbers). **A host that cannot read a board's layout source stops the build**,
 because the alternative is rewriting that board's committed file with its
-`layout` block missing and saying so in one line among fourteen — a regression
-that reads exactly like a board that was never measured. `--allow-unplaced`
-places every other board exactly as before and skips that one, which is the
-same behaviour as before but as a decision rather than as what happens when you
-look away.
+`layout` block missing — a regression that reads exactly like a board that was
+never measured.
 
-Nothing is written until all fourteen boards are built, so every refusal in the
-generator — an unmapped `Chip` value, an arrangement naming a header the board
-does not have, a driver the parser cannot read — leaves `data/` untouched
-rather than half-replaced.
+Nothing is written until every board is built, so every refusal in the build —
+an unmapped `Chip` value, an arrangement naming a header the board does not
+have, a driver the parser cannot read — leaves `data/` untouched rather than
+half-replaced.
 
 ### Functions without a register
 
 A function in a wiring-tool map gets its pinmux register from the kernel's
 pinctrl driver, or failing that from the SoC's datasheet extract. Some have
 neither, because no pinmux field selects them, and the panel lists them
-without a register. The generator prints them at the end of every run. Each
+without a register. Each
 one below was checked against the driver and the datasheet text:
 
 | SoC | Pad | Function | Why there is no register |
@@ -279,7 +276,7 @@ one below was checked against the driver and the datasheet text:
 | H5 | PC1, PA6 | SDC2_DS, PCM0_MCLK | listed with no function-select value |
 
 A name that is in the driver or the extract under another spelling is not
-in this list: it is an alias in the generator (`TSIN_B_VALID` is the GXL
+in this list: it is an alias in the build (`TSIN_B_VALID` is the GXL
 driver's `tsin_b_d_valid`) or a map fix.
 
 ### Electrical
@@ -295,10 +292,9 @@ missing (what the board feeds it), rather than picking one.
 Today that is the RK3328 boards, from `rockchip/rk3328/gpio_pinmux.json`
 (datasheet Table 3-2 rails + Table 3-3 DC, plus the per-pad power domains TRM
 part 1 names) and `rockchip/rk3328/gpio_pinmux_datasheet.json` (Table 2-3
-per-pad characteristics) in the internal hardware-documentation repo, whose
-location the generator takes as `--docs-repo`. Another SoC drops in by
-adding a class to `ELEC_FOR_SOC` in the generator: it needs a `board()` and a
-`lookup(chip, line)`, and the frontend renders whatever those return.
+per-pad characteristics) in the internal hardware-documentation repo. The
+other SoCs' electricals come from their own datasheet extracts the same way,
+and the frontend renders whatever a pin's `elec` carries.
 
 Values are transcribed, never computed — the datasheet's own expressions
 (`3.3x0.7`) survive as expressions, `NA` becomes an em dash, and a field the
@@ -331,17 +327,18 @@ an I2S data lane, an S/PDIF output and a mic bitstream are not
 interchangeable, and the audio master clocks (MCLK, meson AM_CLK) sit with the
 other clocks.
 
-**A `Chip` value the generator does not know is a build failure, not a green
+**A `Chip` value the build does not know is a build failure, not a green
 pin.** Every fixed-function `Chip` in the wiring-tool maps — `12V`, `1.8V`,
 `3.0V`, `PCIE`, `USB`, `PHY`, `AUDIO`, `CVBS`, `CLK`, `I2C` as well as the
-rails, `GND`, `ADC` and `DAC` — is mapped explicitly in `CHIP_CLASS`, and an
+rails, `GND`, `ADC` and `DAC` — is mapped explicitly in `chip_class` in
+`tools/presentation.json`, and an
 unmapped one aborts the run. The classifier used to fall through to `gpio` for
 anything it did not recognise, which painted Renegade Elite's 12V rail and its
 sixteen PCIe lanes the same green as a muxable header pad.
 
 ### Board visibility
 
-Each board carries a `status` in the generator's `BOARDS` table:
+Each board carries a `status` in `boards` in `tools/presentation.json`:
 
 | status | Meaning | Listed |
 |---|---|---|
@@ -359,24 +356,26 @@ public, so the data of every board here, listed or not, is published.
 
 ### Regenerating
 
+The `data/` files are written by Libre Computer's internal hardware database,
+which holds the pin facts (wiring maps, the kernel's pinctrl drivers, the
+datasheet extracts, the boards' CAD) and reads this repo's
+`tools/presentation.json` for the site's own presentation choices. A change to
+how the site classes, colours, orders or places pins is made in that record;
+a change to a pin fact is made in the database. After new data lands:
+
 ```sh
-tools/gen-pinout-data.py                 # default: ../libretech-wiring-tool
-tools/gen-pinout-data.py --lwt <path>    # explicit wiring-tool checkout
-tools/gen-pinout-data.py --out <dir>     # write elsewhere (data/ is replaced)
-tools/gen-pinout-data.py --allow-unplaced   # accept losing a board's layout
-tools/test-gen-pinout-data.py            # Rockchip name pairing + RK3328 route-table scoping
-node tools/render.mjs                    # then re-render the board pages (Frontend "Render")
+node tools/render.mjs                    # re-render the board pages (Frontend "Render")
+node tools/test-render.mjs               # the render test
 ```
 
-Add a board by extending the `BOARDS` dict in the generator and re-running it.
-Boards without a `gpio.map` in the wiring tool (or, for `reference` boards, in
+A board is added with a row in `boards` in `tools/presentation.json`. Boards
+without a `gpio.map` in the wiring tool (or, for `reference` boards, in
 `reference/`) are not listed. A compute module's connectors are 2x50 numbered
 1-100 and 101-200; the two-row drawing starts at a connector's own first pin.
 
-**A full run rewrites every board.** The inputs (wiring-tool maps, the kernel's
-pinctrl driver, the datasheet extracts in the docs repo) move independently, so
-a regeneration made for one board can change others; review the whole
-`data/` diff before committing it.
+**A full build rewrites every board.** Its inputs move independently, so a
+build made for one board can change others; review the whole `data/` diff
+before committing it.
 
 ## Frontend
 
