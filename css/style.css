@@ -52,8 +52,7 @@ html.dark {
    screen while the footer rides up into the middle of the page. So the body
    grows with its content here (body.lc-doc, the kit's document page), and the
    locked frame below puts the fixed height back where the document never
-   scrolls. */
-body { font-size: 15px; }
+   scrolls. (Body text is the kit's 16px, as on every other site.) */
 
 /* (the top bar is sticky in the kit, on every site) */
 .lc-footer { position: sticky; bottom: 0; z-index: 10; }
