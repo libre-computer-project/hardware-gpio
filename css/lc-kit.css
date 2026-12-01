@@ -1,4 +1,4 @@
-/* lc-kit 1 sha256:74ec8d3224beaaf22c991331dd63dd91928e074af7d152e6713c76cdd18ef680 */
+/* lc-kit 1 sha256:d057894f3a9405777e37c07950c8929f346ed12795bd1fff45036d5404aabd26 */
 /* Libre Computer hardware-tool shell — shared by the GPIO pinout, the board
    layout viewer and the power tree.
  *
@@ -808,6 +808,11 @@ html.lc-embed .lc-topbar { position: static; padding: 6px 12px; }
    row bleeds to the screen edges, so a link scrolled under the edge is cut by
    the screen rather than by the bar's padding -- the cut-off word is the cue
    that the row scrolls. */
+/* A phone held sideways is wide but short: under 500px of height a pinned bar
+   is a third of the screen, so it scrolls away there too, whatever the width. */
+@media (max-height: 499.98px) {
+  .lc-topbar { position: relative; }
+}
 @media (max-width: 699.98px) {
   /* Four rows of bar (brand, sites, picker, search) are a quarter of a phone
      screen: on a phone the bar scrolls away with the page instead of pinning.
