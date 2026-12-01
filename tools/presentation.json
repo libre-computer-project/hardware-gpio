@@ -1,0 +1,204 @@
+{
+  "about": "How gpio.hardware.libre.computer classes and colours a header pin. The pin facts come from the hardware database; this record is the site's own presentation choices, read by the database's export of this site's data. Moved from tools/gen-pinout-data.py, with its reasons.",
+  "chip_class": {
+    "why": "The map's Chip column is its own statement of what a non-gpiochip pad is, so it is answered here in full and never handed to the name match below. A new fixed-function Chip value must be given a class deliberately: an unmapped one is an error, never the green GPIO class, because green on this page means a muxable pad you may wire anything to.",
+    "map": {
+      "12V": "power12v",
+      "5V": "power5v",
+      "3.3V": "power3v3",
+      "3.0V": "powerlv",
+      "1.8V": "powerlv",
+      "GND": "gnd",
+      "ADC": "adc",
+      "DAC": "dac",
+      "AUDIO": "dac",
+      "PCIE": "pcie",
+      "USB": "usb",
+      "CVBS": "video",
+      "CLK": "clk",
+      "I2C": "i2c",
+      "PHY": "misc",
+      "NC": "nc",
+      "FLASH": "misc",
+      "POE": "poe",
+      "ETH": "eth",
+      "HDMI": "video",
+      "MIPI": "video",
+      "CEC": "cec",
+      "SD": "sdio",
+      "VREF": "powerlv",
+      "BAT": "powerlv",
+      "CTRL": "misc",
+      "DP": "video",
+      "VIN": "power12v"
+    },
+    "notes": {
+      "3.0V": "Renegade Elite J20.16 VCCA3V0_CODEC",
+      "1.8V": "Renegade Elite J15.16 VCC_1V8",
+      "DAC": "La Frite 9J5 line-out (LOLN/LORN)",
+      "AUDIO": "Renegade Elite J20 is a codec break-out: HPO_L/R out, MIC_IN and LINE_IN in. They share the DAC class because it covers analog audio in both directions -- they are not SAR-ADC inputs, and adc on this page means the SoC's SARADC.",
+      "PHY": "Renegade J22 PWREN/PWRON: board-level power control off the PMIC, not a gpiochip line and not a bus -- Other / control.",
+      "NC": "A position that physically exists on the connector and is wired to nothing (roc-rk3399-pc J12.13-30, J21.1/2, J20.30). It is a class, not an omission: skipping the row would renumber the drawing.",
+      "FLASH": "A flash write-protect line on a header (roc-rk3399-pc J16.3 FLASH_WP): a board-level control line with no path to the SoC -- Other / control.",
+      "POE": "roc-rk3399-pc J1.1/2/4/6 POE1-4: the RJ45 magnetics' centre taps. Not a rail (no regulator, fuse or current limit on this board), and the highest voltage these maps can present (a PoE PSE drives up to 57 V DC), so its own class -- not a supply colour, and not eth's signal green.",
+      "ETH": "Compute-module connectors: Ethernet MDI pairs and the PHY's LED pins",
+      "HDMI": "HDMI TMDS, DDC, hot-plug, and S905D3 eARC",
+      "MIPI": "CSI / DSI lanes",
+      "SD": "CM4/CM5 SD/eMMC pins, not GPIO on those SoCs",
+      "VREF": "GPIO_VREF: the carrier's reference for one IO bank",
+      "BAT": "CM5 VBAT (RTC coin cell)",
+      "CTRL": "module control pins: enables, boot, LEDs, power good",
+      "DP": "MX SODIMM J2502: eDP lanes and AUX",
+      "VIN": "MX J2502 DC_IN: the module's wide-range DC input (RT6276A, 4.5-23 V on the V0.4 drawing). The deepest supply colour: the voltage is the carrier's choice and may be the highest on the connector."
+    }
+  },
+  "classes": {
+    "why": "A gpiochip pad's class: the first class one of whose keywords appears in its Ref + Desc (upper case), else gpio. Audio splits by bus, matching the frontend's classes: a pad is not audio, it is I2S data or S/PDIF or a mic bitstream.",
+    "order": [
+      ["i2c", ["I2C", "TWI"]],
+      ["spi", ["SPI"]],
+      ["uart", ["UART"]],
+      ["pwm", ["PWM"]],
+      ["spdif", ["SPDIF"]],
+      ["pdm", ["PDM", "DMIC"]],
+      ["dac", ["AL_CH", "AR_CH"]],
+      ["tdm", ["TDM"]],
+      ["pcm", ["PCM"]],
+      ["i2s", ["I2S"]],
+      ["adc", ["ADC", "SARADC"]],
+      ["clk", ["CLK"]],
+      ["jtag", ["JTAG", "TDO", "TDI", "TMS", "TCK"]],
+      ["cec", ["CEC"]],
+      ["ir", ["REMOTE", "IR_"]],
+      ["sdio", ["SDIO"]]
+    ],
+    "default": "gpio"
+  },
+  "boards": {
+    "why": "The boards this site shows, in catalogue order: each site id, the board-design registry board it shows (none for another maker's reference board), its status, and only the catalogue fields the registry does not state for it (a revision's or SoC variant's own model and name). status drives visibility: production -- shipping, shown to everyone; preliminary -- on sale, pin data not final, shown with a banner; preprod -- a V0.X engineering build, never sold, only with ?hidden=1; unreleased -- production design not launched yet, only with ?hidden=1; reference -- another maker's board, kept so a module's connector can be read against the one it is pin-compatible with, only with ?hidden=1.",
+    "list": [
+      {"id": "all-h3-cc-h3", "board": "all-h3-cc", "status": "production", "model": "ALL-H3-CC-H3", "name": "Tritium H3", "soc": "H3"},
+      {"id": "all-h3-cc-h5", "board": "all-h3-cc", "status": "production", "model": "ALL-H3-CC-H5", "name": "Tritium H5", "soc": "H5"},
+      {"id": "aml-a311d-cc", "board": "aml-a311d-cc", "status": "production"},
+      {"id": "aml-a311d-cc-v01", "board": "aml-a311d-cc", "status": "preprod", "model": "AML-A311D-CC-V01", "name": "Alta (pre-prod)"},
+      {"id": "aml-s805x-ac", "board": "aml-s805x-ac", "status": "production"},
+      {"id": "aml-s805x-ac-v2", "board": "aml-s805x-ac-v2", "status": "production"},
+      {"id": "aml-s905d3-cc", "board": "aml-s905d3-cc", "status": "production"},
+      {"id": "aml-s905d3-cc-v01", "board": "aml-s905d3-cc", "status": "preprod", "model": "AML-S905D3-CC-V01", "name": "Solitude (pre-prod)"},
+      {"id": "aml-s905x-cc", "board": "aml-s905x-cc", "status": "production"},
+      {"id": "aml-s905x-cc-v2", "board": "aml-s905x-cc-v2", "status": "production"},
+      {"id": "aml-s905x-cc-v3", "board": "aml-s905x-cc-v3", "status": "unreleased"},
+      {"id": "roc-rk3328-cc", "board": "roc-rk3328-cc", "status": "production"},
+      {"id": "roc-rk3328-cc-v2", "board": "roc-rk3328-cc-v2", "status": "unreleased"},
+      {"id": "roc-rk3399-pc", "board": "roc-rk3399-pc", "status": "production"},
+      {"id": "aml-a311d-cm", "board": "aml-a311d-cm", "status": "preliminary", "name": "Alta Compute Module"},
+      {"id": "aml-s905d3-cm", "board": "aml-s905d3-cm", "status": "preliminary", "name": "Solitude Compute Module"},
+      {"id": "med-mt83-ace-v01", "board": "med-mt83-ace", "status": "preprod", "model": "MED-MT83-ACE-V01", "name": "Livia (pre-prod)"},
+      {"id": "med-mt88-mx-g5-v04", "board": "med-mt88-mx", "status": "preprod", "model": "MED-MT88-MX-G5-V04", "name": "Virginia (pre-prod)", "soc": "MT8370"},
+      {"id": "rpi-cm4", "board": null, "status": "reference", "model": "RPI-CM4", "name": "Raspberry Pi Compute Module 4", "soc": "BCM2711", "vendor": "Raspberry Pi"},
+      {"id": "rpi-cm5", "board": null, "status": "reference", "model": "RPI-CM5", "name": "Raspberry Pi Compute Module 5", "soc": "BCM2712", "vendor": "Raspberry Pi"}
+    ],
+    "shown": ["production", "preliminary"]
+  },
+  "dual_row_headers": {
+    "why": "The wiring-tool map has Header and Pin and nothing about rows, and a count is not geometry (Le Potato's 2J3 is 8 pins in one row). A header is drawn two-row only with footprint evidence from that board's own schematic or layout; everything else is one row. Drawing a 1xN header as 2xN invents a rail the board does not have. `<site id>:<header>` qualifies an id that means different geometry on different boards (Renegade Elite's J21 is a 2x15; Renegade's J21 is a 3-pin SIP).",
+    "list": {
+      "7J1": "every 40-pin 7J1: Potato CON40-2X20-2.54MM-DIP / 40P-2X20-2.54MM, Frite 40P-2X20-2.54MM, Alta CON40-2X20 / 40P-2X20-2-54MM, Solitude CON40-2X20-2.54MM-DIP, Tritium CN-2P00-2X20P / A2005WV-N-2X20P",
+      "J1": "Renegade (+v2) CON_2X20PIN_2D54_DIP",
+      "J12": "Renegade Elite CON30A, footprint SMD_PH_15x2_2d0 (Extension Interface sheet, V0.1 / V1.1-A / V1.2A)",
+      "J15": "Renegade Elite CON30A, footprint SMD_PH_15x2_2d0",
+      "J20": "Renegade Elite CON30A, footprint SMD_PH_15x2_2d0",
+      "roc-rk3399-pc:J1": "Renegade Elite CON6A, footprint SMD_PH_3x2_2d0 (the PoE magnetics taps)",
+      "roc-rk3399-pc:J6": "Renegade Elite CON6A, footprint SMD_PH_3x2_2d0 (the 12 V pair)",
+      "roc-rk3399-pc:J21": "Renegade Elite CON30A, footprint SMD_PH_15x2_2d0 (PCIe, reference clock, 12V/5V)",
+      "aml-a311d-cm:J2": "the 100-pin board-to-board connector, odd pins one row and even the other (the AML CM V0.2 layout places J1/J2 as 2x50 arrays)",
+      "aml-s905d3-cm:J2": "as aml-a311d-cm:J2",
+      "rpi-cm4:J2": "the CM4 datasheet numbers J2 pins 101-200, odd and even rows",
+      "rpi-cm5:J2": "the CM5 datasheet numbers J2 pins 101-200, odd and even rows",
+      "med-mt83-ace-v01:CON1": "package DIP-2.54MM-20X2-LC in the V0.1 ODB++ (MED-MT83-ACE-V0.1-20251205); CON20X2_P2.54_Female on the drawing's sheet 19",
+      "med-mt88-mx-g5-v04:J2502": "SODIMM-262PIN in the V0.4 layout (MED-G510-V0.1-0805-1): odd pins' pads on layer-top, even on layer-bottom -- one row per face"
+    }
+  },
+  "layout": {
+    "why": "Where each connector physically sits, drawn only from that board's own CAD data -- a layout export that names the reference designator itself; never a product photo, a sibling revision, or a designator's number. A board is placed only when every header the wiring map lists is found in it. `orient` is the one unmeasured value: a CAD frame fixes the connectors relative to each other, not which edge the reader holds, so where it is set `orient_source` says who chose it. The ODB++ boards are read from the PCB export cache (the board-design registry's board and revision); the DXF and fab packages from the hardware-documentation repo.",
+    "boards": {
+      "aml-s805x-ac": {
+        "dxf": "amlogic/gxl/s805x/schematics/aml-s805x-ac/technical-reference/model/public/AML-S805X-AC-TOP-190308.dxf",
+        "source": "AML-S805X-AC-TOP-190308.dxf — PADS/PowerPCB DXF export of XH_S805X_DDR4_V01_190302.pcb: board edge from layer BOARD_OUTLINE_00, each header from its own placed part and the pad stacks under it"
+      },
+      "aml-s905x-cc": {
+        "fab": {
+          "pnp": "amlogic/gxl/s905x/schematics/aml-s905x-cc/AML-S905X-CC-V1.0-A-smt-production-180611.rar!AML-S905X-CC_V1.0-A贴片生产文件_180611/坐标文件/tmp3774.xlsx",
+          "mask": "amlogic/gxl/s905x/schematics/aml-s905x-cc/AML-S905X-CC-V1.0-A-smt-production-180611.rar!AML-S905X-CC_V1.0-A贴片生产文件_180611/钢网文件/AML-S905X-CC_V1.0-A打板文件_180611生产稿.rar!ln457zc06129a0/ln457zc06129a0 Working Gerber/ln457zc06129a0.gts",
+          "frame": [83.0, 56.0],
+          "board": [-2.0, 0.0, 82.0, 56.0]
+        },
+        "source": "AML-S905X-CC-V1.0-A-smt-production-180611.rar — the V1.0-A SMT production package: designators, origins and pin counts from the pick-and-place 坐标文件/tmp3774.xlsx, each header's pad extent from the soldermask layer ln457zc06129a0.gts of the fab gerbers inside it, board edge 84.000 × 56.000 mm from ln457zc06129a0.gko",
+        "orient": 180,
+        "orient_source": "Board owner, 2026-08-08: the 40-pin header reads first. The CAD frame fixes the connectors relative to each other and not which edge is up, so this picks between the two views its data allows; the millimetres are untouched"
+      },
+      "aml-s905x-cc-v2": {
+        "odb": {"board": "aml-s905x-cc-v2", "rev": "V2.0-C"},
+        "source": "AML-S905X-CC-V2.0-C_20230418 ODB++ export: board edge 85.000 × 56.000 mm from its profile, each header from its own component record and the pads under it",
+        "orient": 180,
+        "orient_source": "As Le Potato (board owner, 2026-08-08): the 40-pin header reads first. The millimetres are untouched"
+      },
+      "aml-s905x-cc-v3": {
+        "odb": {"board": "aml-s905x-cc-v3", "rev": "V3.0B"},
+        "source": "AML-S905X-CC-V3-ICC_20260104 ODB++ export: board edge 85.000 × 56.000 mm from its profile, each header from its own component record and the pads under it",
+        "orient": 180,
+        "orient_source": "As Le Potato (board owner, 2026-08-08): the 40-pin header reads first. The millimetres are untouched"
+      },
+      "aml-s805x-ac-v2": {
+        "odb": {"board": "aml-s805x-ac-v2", "rev": "V2.0C"},
+        "source": "AML-S805X-AC-V2.0C-0803 ODB++ export: board edge 55.990 × 65.000 mm from its profile, each header from its own component record and the pads under it"
+      },
+      "roc-rk3328-cc": {
+        "odb": {"board": "roc-rk3328-cc", "rev": "V1.3-B"},
+        "source": "ROC-RK3328-CC-V1.3-B vendor assembly drawing (vector PDF): each header's designator and drawn pads, millimetres scaled from J1's 2.54 mm pitch; board edge 85.000 × 56.000 mm"
+      },
+      "aml-a311d-cc": {
+        "odb": {"board": "aml-a311d-cc", "rev": "V1.0C"},
+        "cad_name": {"7J1": "7J2"},
+        "source": "AML-A311D-CC-V1.0C_20231028 ODB++ export: board edge 85.000 × 56.000 mm from its profile, each header from its own component record and the pads under it (the 40-pin header is 7J2 in this CAD)"
+      },
+      "aml-s905d3-cc": {
+        "odb": {"board": "aml-s905d3-cc", "rev": "V1.0C"},
+        "cad_name": {"7J1": "7J2"},
+        "source": "AML-S905D3-CC-V1.0C_20231028 ODB++ export: board edge 85.000 × 56.000 mm from its profile, each header from its own component record and the pads under it (the 40-pin header is 7J2 in this CAD)"
+      }
+    }
+  },
+  "arrangement": {
+    "why": "An owner-directed ordinal arrangement of a board's headers, for a board with no layout export: each header's grid cell as authored, never a measured position. A cell naming a header the board does not have is an error.",
+    "boards": {
+      "roc-rk3399-pc": {
+        "cells": {
+          "J1": [0, 0], "J15": [0, 1], "J20": [0, 2],
+          "J6": [1, 0], "J12": [1, 1], "J21": [1, 2],
+          "J13": [0, 3, 2]
+        },
+        "source": "Owner-directed arrangement, 2026-08-08 — NOT measured from the PCB: a 6-pin CON6A over two 30-pin CON30A on each side, the 3-pin UART header J13 across the bottom. Which connectors share a side follows the V1.1-A schematic's own grouping — the Extension Interface sheet draws J1 with the GPIO headers J15+J20 in one column, and J6 with the M.2 NGFF pair J12+J21 in the other — not any layout export: this board has none, so the sheet says which connectors go together and not where any of them sits on the PCB."
+      }
+    }
+  },
+  "board_rails": {
+    "why": "The voltage a board feeds each RK3328 VCCIO rail, so the panel binds a pad's domain to one column of the DC table. Moved from gen-pinout-data.py BOARD_RAILS; the power export replaces it under the power plan's M9.",
+    "map": {
+      "roc-rk3328-cc": {"vccio_pmu": "3.3", "vccio1": "3.3", "vccio3": "3.3", "vccio4": "3.3", "vccio5": "3.3", "vccio6": "3.3"},
+      "roc-rk3328-cc-v2": {"vccio_pmu": "3.3", "vccio1": "3.3", "vccio3": "3.3", "vccio4": "1.8", "vccio5": "3.3", "vccio6": "3.3"}
+    }
+  },
+  "header_order": {
+    "why": "The 40-pin header comes first on every board that has one (board owner, 2026-08-08): it is the connector the page exists for. Positions, not rows: a pin wired to two SoC lines is two map rows and one position. Otherwise the map's order.",
+    "first_positions": 40
+  },
+  "primary": {
+    "why": "The colour a pin is drawn in -- what the board itself calls it, not its full classification. The board paints the header's I2C pins yellow and its SPI block blue and leaves every other muxable pad a green GPIO. A non-GPIO pin is drawn in its class. SPI wins a tie because the shared pads (Le Potato 23/24, I2C_x_D + SPI_SCLK/SS0) sit in the header's SPI block. The layout viewer draws the same pads from this same rule, so the two cannot disagree.",
+    "order": [
+      ["spi", ["SPI"]],
+      ["i2c", ["I2C", "TWI"]]
+    ],
+    "default": "gpio"
+  }
+}
