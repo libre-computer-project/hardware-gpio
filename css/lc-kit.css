@@ -1,4 +1,4 @@
-/* lc-kit 1 sha256:36c5d061de63ec4aea127357692b89cdc0a2afcad3091e99d350d6dab8e9c3ff */
+/* lc-kit 1 sha256:7edf102c7a26eeb5eccc6d879881184b3fcd38f9701237707da5fee8d4216a94 */
 /* Libre Computer hardware-tool shell — shared by the GPIO pinout, the board
    layout viewer and the power tree.
  *
@@ -126,8 +126,9 @@
      one value serves both themes. */
   --border-field: #64748b;
   --text: #0f172a;
-  /* 4.76:1 on --bg, 4.55:1 on --bg-raised, 4.34:1 on --bg-sunken */
-  --text-dim: #64748b;
+  /* 5.26:1 on --bg, 5.03:1 on --bg-raised, 4.80:1 on --bg-sunken (the
+     segmented buttons sit on --bg-sunken; slate-500 #64748b read 4.34 there) */
+  --text-dim: #5e6d83;
   /* Blue TEXT on the page ground, so it darkens on white (#0077b0 is 4.92:1)
      and lightens on the dark ground below. Same two shades libre.computer
      uses, and for the same contrast reason. */
