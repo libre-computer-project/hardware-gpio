@@ -1,4 +1,4 @@
-/* lc-kit 1 sha256:a0b162a639278df8dba3dd3674034d3f42cd1a90087ed06528f9b4c894ba1fcc */
+/* lc-kit 1 sha256:36c5d061de63ec4aea127357692b89cdc0a2afcad3091e99d350d6dab8e9c3ff */
 /* Libre Computer hardware-tool shell — shared by the GPIO pinout, the board
    layout viewer and the power tree.
  *
@@ -192,6 +192,14 @@ html, body { height: 100%; }
    would be the sticky title bar's containing block, and the bar would ride
    off the top after one screen. */
 body.lc-doc { height: auto; min-height: 100%; }
+/* An app shell on a screen under 500px tall (a phone held sideways): the
+   bar, sub-site row and footer would take the whole window and leave the
+   tool's pane 0px tall. There the page scrolls instead, and the tool gets
+   one full screen of its own (the bar scrolls away at this height). */
+@media (max-height: 499.98px) {
+  body:not(.lc-doc) { height: auto; min-height: 100%; }
+  body:not(.lc-doc) > main { flex: none; height: 100vh; }
+}
 
 body {
   display: flex;
