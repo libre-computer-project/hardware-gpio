@@ -2099,8 +2099,11 @@ DRIVER_ONLY = {
 # reproduce, by (SoC, pad, function name). No second source contradicts the
 # book, so the mux stays on the site with the flag; nothing is dropped. A
 # closed table.
-_GPIOH7_I2S_IN = ("not observed on silicon: REG6[22] did not take GPIOH_7 in a two-polarity "
-                  "pinmux takeover test; the bit may sample the pad without muxing it")
+# Worded to what the two-polarity test measured; what the bit selects was not
+# measured, so the input-select reading is labelled a hypothesis.
+_GPIOH7_I2S_IN = ("not observed on silicon: with reg6[22] set, GPIOH_7 still follows its GPIO output "
+                  "(two-polarity takeover test); what the bit selects was not measured (hypothesis: an "
+                  "input select that leaves the pad driver alone)")
 SILICON_NOT_OBSERVED = {(soc, "GPIOH_7", "I2S_AO_CLK_IN"): _GPIOH7_I2S_IN for soc in ("S905X", "S805X")}
 
 
