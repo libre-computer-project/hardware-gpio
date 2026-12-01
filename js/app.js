@@ -1247,9 +1247,38 @@ gpioinfo gpiochip${esc(p.chip)}
 # drive as output (libgpiod)
 gpioset gpiochip${esc(p.chip)} ${esc(p.line)}=1</pre>`;
   }
+  html += renderPower(p);
   html += renderElectrical(p);
   detailEl.innerHTML = html;
   document.body.classList.add("pin-open");
+}
+
+/* ---- power ----
+
+   A supply pin's rail and whether it is on at each step of the board's power
+   walks, as the power tree publishes them (power.hardware.libre.computer):
+   the board file carries the steps once (`power.steps`) and each supply pin
+   its rail and one state per step (`power.states`). "Not determined" is the
+   power tree's own answer where the design's stated facts do not settle the
+   rail -- shown as such, never as on or off. */
+const POWER_WORD = { on: "on", off: "off", x: "not determined" };
+
+function renderPower(p) {
+  const spec = board.power;
+  if (!p.power || !spec || !Array.isArray(spec.steps)) return "";
+  let html = `<h4 class="elec-head" title="Source: ${esc(spec.source)}">Power</h4>`;
+  html += `<p class="muted elec-note">On rail <b>${esc(p.power.rail)}</b>. ` +
+    `<a href="${esc(spec.source)}" target="_blank" rel="noopener">The board's power tree</a> ` +
+    "gives its state at each step:</p>";
+  html += '<table class="mux-table power-table"><tr><th>Walk</th><th>Step</th><th>Rail</th></tr>';
+  let walk = null;
+  spec.steps.forEach((s, i) => {
+    const v = p.power.states[i];
+    html += `<tr><td>${s.walk === walk ? "" : esc(s.walk)}</td><td>${esc(s.step)}</td>` +
+      `<td class="power-${esc(v)}">${esc(POWER_WORD[v] || v)}</td></tr>`;
+    walk = s.walk;
+  });
+  return html + "</table>";
 }
 
 /* ---- electrical ----

@@ -416,6 +416,12 @@ html.lc-embed body.app-ready #pin-table { display: none; }
 .dc-table td.dc-sym { font-family: inherit; font-size: 12px; color: var(--text-dim); }
 
 .elec-note, .elec-analog, .elec-none { margin-top: 8px; font-size: 12px; }
+/* A supply pin's state per power step: on reads plainly, off dim, and "not
+   determined" dim italic -- the power tree's own answer, never a guess. */
+#pin-detail .power-table td { white-space: normal; }
+#pin-detail .power-table td.power-on { font-weight: 600; }
+#pin-detail .power-table td.power-off { color: var(--text-dim); }
+#pin-detail .power-table td.power-x { color: var(--text-dim); font-style: italic; }
 
 /* The source citation is a title on .elec-head now -- see renderElectrical. */
 .elec-head[title] { cursor: help; text-decoration: underline dotted var(--border); }

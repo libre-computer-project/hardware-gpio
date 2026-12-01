@@ -32,7 +32,21 @@
       "3.3V"
      ],
      "cls": "power3v3",
-     "primary": "power3v3"
+     "primary": "power3v3",
+     "power": {
+      "rail": "VDDAO_3_3V",
+      "states": [
+       "off",
+       "on",
+       "on",
+       "on",
+       "on",
+       "on",
+       "on",
+       "on",
+       "on"
+      ]
+     }
     },
     {
      "pin": 2,
@@ -47,7 +61,21 @@
       "5V"
      ],
      "cls": "power5v",
-     "primary": "power5v"
+     "primary": "power5v",
+     "power": {
+      "rail": "VCC5V",
+      "states": [
+       "off",
+       "on",
+       "on",
+       "on",
+       "on",
+       "on",
+       "on",
+       "on",
+       "x"
+      ]
+     }
     },
     {
      "pin": 3,
@@ -121,7 +149,21 @@
       "5V"
      ],
      "cls": "power5v",
-     "primary": "power5v"
+     "primary": "power5v",
+     "power": {
+      "rail": "VCC5V",
+      "states": [
+       "off",
+       "on",
+       "on",
+       "on",
+       "on",
+       "on",
+       "on",
+       "on",
+       "x"
+      ]
+     }
     },
     {
      "pin": 5,
@@ -786,7 +828,21 @@
       "3.3V"
      ],
      "cls": "power3v3",
-     "primary": "power3v3"
+     "primary": "power3v3",
+     "power": {
+      "rail": "VDDAO_3_3V",
+      "states": [
+       "off",
+       "on",
+       "on",
+       "on",
+       "on",
+       "on",
+       "on",
+       "on",
+       "on"
+      ]
+     }
     },
     {
      "pin": 18,
@@ -2123,6 +2179,47 @@
    ]
   }
  ],
+ "power": {
+  "source": "https://power.hardware.libre.computer/?board=aml-s905d3-cc",
+  "steps": [
+   {
+    "walk": "Power-on",
+    "step": "Unplugged"
+   },
+   {
+    "walk": "Power-on",
+    "step": "Plugged in, SoC in reset"
+   },
+   {
+    "walk": "Power-on",
+    "step": "U-Boot running"
+   },
+   {
+    "walk": "Power-on",
+    "step": "Linux running"
+   },
+   {
+    "walk": "Suspend and resume",
+    "step": "Linux running"
+   },
+   {
+    "walk": "Suspend and resume",
+    "step": "Suspended"
+   },
+   {
+    "walk": "Suspend and resume",
+    "step": "Linux running"
+   },
+   {
+    "walk": "Power off",
+    "step": "Linux running"
+   },
+   {
+    "walk": "Power off",
+    "step": "Powered off"
+   }
+  ]
+ },
  "electrical": {
   "source": "S905D3 Datasheet, Revision 14 (2025-05-22), chapter 5 Operating Conditions: 5.1 Absolute Maximum Ratings, 5.2 Recommended Operating Conditions, 5.5.1 Normal GPIO Specifications (For DIO_xmA), 5.5.2 Open Drain GPIO Specifications (For DIO_OD).",
   "pad_types": {

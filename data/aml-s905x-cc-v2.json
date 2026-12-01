@@ -32,7 +32,19 @@
       "3.3V"
      ],
      "cls": "power3v3",
-     "primary": "power3v3"
+     "primary": "power3v3",
+     "power": {
+      "rail": "VDDIO_AO3_3V",
+      "states": [
+       "off",
+       "on",
+       "on",
+       "on",
+       "on",
+       "on",
+       "on"
+      ]
+     }
     },
     {
      "pin": 2,
@@ -47,7 +59,19 @@
       "5V"
      ],
      "cls": "power5v",
-     "primary": "power5v"
+     "primary": "power5v",
+     "power": {
+      "rail": "VCC5V",
+      "states": [
+       "off",
+       "off",
+       "on",
+       "on",
+       "on",
+       "on",
+       "on"
+      ]
+     }
     },
     {
      "pin": 3,
@@ -122,7 +146,19 @@
       "5V"
      ],
      "cls": "power5v",
-     "primary": "power5v"
+     "primary": "power5v",
+     "power": {
+      "rail": "VCC5V",
+      "states": [
+       "off",
+       "off",
+       "on",
+       "on",
+       "on",
+       "on",
+       "on"
+      ]
+     }
     },
     {
      "pin": 5,
@@ -602,7 +638,19 @@
       "3.3V"
      ],
      "cls": "power3v3",
-     "primary": "power3v3"
+     "primary": "power3v3",
+     "power": {
+      "rail": "VDDIO_AO3_3V",
+      "states": [
+       "off",
+       "on",
+       "on",
+       "on",
+       "on",
+       "on",
+       "on"
+      ]
+     }
     },
     {
      "pin": 18,
@@ -1739,7 +1787,19 @@
       "3.3V"
      ],
      "cls": "power3v3",
-     "primary": "power3v3"
+     "primary": "power3v3",
+     "power": {
+      "rail": "VDDIO_AO3_3V",
+      "states": [
+       "off",
+       "on",
+       "on",
+       "on",
+       "on",
+       "on",
+       "on"
+      ]
+     }
     }
    ]
   },
@@ -1938,11 +1998,56 @@
       "5V"
      ],
      "cls": "power5v",
-     "primary": "power5v"
+     "primary": "power5v",
+     "power": {
+      "rail": "VCC5V",
+      "states": [
+       "off",
+       "off",
+       "on",
+       "on",
+       "on",
+       "on",
+       "on"
+      ]
+     }
     }
    ]
   }
  ],
+ "power": {
+  "source": "https://power.hardware.libre.computer/?board=aml-s905x-cc-v2",
+  "steps": [
+   {
+    "walk": "Power-on",
+    "step": "Unplugged"
+   },
+   {
+    "walk": "Power-on",
+    "step": "Plugged in, SoC in reset"
+   },
+   {
+    "walk": "Power-on",
+    "step": "U-Boot running"
+   },
+   {
+    "walk": "Power-on",
+    "step": "Linux running"
+   },
+   {
+    "walk": "Suspend and resume",
+    "step": "Linux running"
+   },
+   {
+    "walk": "Suspend and resume",
+    "step": "Suspended"
+   },
+   {
+    "walk": "Suspend and resume",
+    "step": "Linux running"
+   }
+  ]
+ },
  "electrical": {
   "source": "S905X Datasheet, Revision 02 (2025-02-17), chapter 9 Absolute Maximum Ratings, chapter 10 Recommended Operating Conditions, chapter 12 DC Electrical Characteristics (12.1 Normal GPIO Specifications, 12.2 Open Drain GPIO Specifications).",
   "pad_types": {
