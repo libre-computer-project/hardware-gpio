@@ -1,4 +1,4 @@
-/* lc-kit 1 sha256:ec1af3eedfb97f86270ccac6df0a152c4c2da18c93322b1ce497373c7c0f25d6 */
+/* lc-kit 1 sha256:04eacbf8cf716102cf897d45d9ea30b59eda97deb4d923745ab77106b4207eb6 */
 /* Libre Computer hardware-tool shell — theme and chrome, shared by the GPIO
  * pinout, the board layout viewer, the power tree and the sites that took the
  * same look.
@@ -20,10 +20,13 @@
 
 const ORDER = ["auto", "light", "dark"];
 
+/* The same icons libre.computer draws (its js/shell.js), so the button looks
+   alike on every site; a text glyph rendered at each font's own size. */
+const SVG = `viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" width="16" height="16"`;
 const UI = {
-  auto: { icon: "◐", label: "Auto", hint: "Theme: auto (follows your system)" },
-  light: { icon: "☀", label: "Light", hint: "Theme: light" },
-  dark: { icon: "☾", label: "Dark", hint: "Theme: dark" },
+  auto: { icon: `<svg ${SVG}><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>`, label: "Auto", hint: "Theme: auto (follows your system)" },
+  light: { icon: `<svg ${SVG}><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>`, label: "Light", hint: "Theme: light" },
+  dark: { icon: `<svg ${SVG}><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>`, label: "Dark", hint: "Theme: dark" },
 };
 
 /* The same key libre.computer uses, so a visitor who set a preference there and
@@ -198,11 +201,26 @@ function mountMenus() {
   });
 }
 
+/* --lc-bar-h: the title bar's height while it pins, 0 while it scrolls away
+   (a phone, a screen under 500px tall), for whatever sticks under it (the
+   docs' side outline). Measured, because touch sizing, the language and a
+   wrapped row all change it. */
+function mountBarHeight() {
+  const bar = document.querySelector(".lc-topbar");
+  if (!bar) return;
+  const set = () => document.documentElement.style.setProperty("--lc-bar-h",
+    getComputedStyle(bar).position === "sticky" ? `${bar.getBoundingClientRect().height}px` : "0px");
+  set();
+  if (typeof ResizeObserver !== "undefined") new ResizeObserver(set).observe(bar);
+  addEventListener("resize", set, { passive: true });
+}
+
 export function mountShell({ themeButton = true } = {}) {
   applyTheme();
   mountSiteSwitch();
   showCurrentEntries();
   mountMenus();
+  mountBarHeight();
 
   // Follow the OS while the choice is auto, including a mid-visit change.
   window

@@ -1,4 +1,4 @@
-/* lc-kit 1 sha256:d057894f3a9405777e37c07950c8929f346ed12795bd1fff45036d5404aabd26 */
+/* lc-kit 1 sha256:a0b162a639278df8dba3dd3674034d3f42cd1a90087ed06528f9b4c894ba1fcc */
 /* Libre Computer hardware-tool shell — shared by the GPIO pinout, the board
    layout viewer and the power tree.
  *
@@ -726,7 +726,17 @@ html.lc-embed .lc-topbar { position: static; padding: 6px 12px; }
   white-space: nowrap;
 }
 .lc-theme-btn:hover { border-color: var(--text-dim); }
-.lc-theme-icon { font-size: 1rem; line-height: 1; }
+.lc-theme-icon { display: inline-flex; font-size: 1rem; line-height: 1; }
+
+/* A touch screen gets a 44px target on the controls a thumb hits: the theme
+   button, the sub-site links under the bar and the footer's social marks
+   (the bar's site links stay compact: they are spaced apart in their row). */
+@media (pointer: coarse) {
+  /* the bar grows to hold it: the button is pinned 8px from its top */
+  .lc-topbar { min-height: 60px; }
+  .lc-theme-btn { min-height: 44px; min-width: 44px; justify-content: center; }
+  .lc-subnav a { display: inline-block; padding-top: 12px; padding-bottom: 12px; }
+}
 
 /* Auto is the default, so it reads as the quiet state; an explicit choice is
    marked, which is the whole point of showing the state rather than a bare
@@ -870,6 +880,12 @@ html.lc-embed .lc-topbar { position: static; padding: 6px 12px; }
   align-items: center;
   min-height: 24px;
   white-space: nowrap;
+}
+/* a one-letter mark (X) is narrower than a pointer's 24px target; a touch
+   screen gets 44px */
+.lc-footer-social a { min-width: 24px; justify-content: center; }
+@media (pointer: coarse) {
+  .lc-footer-social a { min-width: 44px; min-height: 44px; }
 }
 /* Its four groups (Boards, Developers, Learn, Company), side by side. */
 .lc-footer-links { display: flex; flex-wrap: wrap; gap: 6px 32px; margin-bottom: 6px; }
