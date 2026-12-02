@@ -47,7 +47,14 @@
       "5V"
      ],
      "cls": "power5v",
-     "primary": "power5v"
+     "primary": "power5v",
+     "power": {
+      "rail": "VCC5V",
+      "states": [
+       "off",
+       "on"
+      ]
+     }
     },
     {
      "pin": 3,
@@ -110,7 +117,14 @@
       "5V"
      ],
      "cls": "power5v",
-     "primary": "power5v"
+     "primary": "power5v",
+     "power": {
+      "rail": "VCC5V",
+      "states": [
+       "off",
+       "on"
+      ]
+     }
     },
     {
      "pin": 5,
@@ -1553,7 +1567,14 @@
       "5V"
      ],
      "cls": "power5v",
-     "primary": "power5v"
+     "primary": "power5v",
+     "power": {
+      "rail": "VCC5V",
+      "states": [
+       "off",
+       "on"
+      ]
+     }
     },
     {
      "pin": 2,
@@ -1679,6 +1700,20 @@
    ]
   }
  ],
+ "power": {
+  "source": "https://power.hardware.libre.computer/?board=aml-s805x-ac",
+  "steps": [
+   {
+    "walk": "Power-on",
+    "step": "Unplugged"
+   },
+   {
+    "walk": "Power-on",
+    "step": "Plugged in, SoC in reset"
+   }
+  ],
+  "by_label": true
+ },
  "electrical": {
   "source": "S805X Datasheet, Revision 03 (2020-04-24), chapter 4 Operating Conditions: 4.1 Absolute Maximum Ratings, 4.2 Recommended Operating Conditions, 4.3.1 Normal GPIO Specifications (For DIO_xmA), 4.3.2 Open Drain GPIO Specifications (For DIO_OD).",
   "pad_types": {

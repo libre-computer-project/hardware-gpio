@@ -31,7 +31,14 @@
       "3.3V"
      ],
      "cls": "power3v3",
-     "primary": "power3v3"
+     "primary": "power3v3",
+     "power": {
+      "rail": "VCC_IO",
+      "states": [
+       "off",
+       "on"
+      ]
+     }
     },
     {
      "pin": 2,
@@ -46,7 +53,14 @@
       "5V"
      ],
      "cls": "power5v",
-     "primary": "power5v"
+     "primary": "power5v",
+     "power": {
+      "rail": "VCC_SYS",
+      "states": [
+       "off",
+       "on"
+      ]
+     }
     },
     {
      "pin": 3,
@@ -116,7 +130,14 @@
       "5V"
      ],
      "cls": "power5v",
-     "primary": "power5v"
+     "primary": "power5v",
+     "power": {
+      "rail": "VCC_SYS",
+      "states": [
+       "off",
+       "on"
+      ]
+     }
     },
     {
      "pin": 5,
@@ -685,7 +706,14 @@
       "3.3V"
      ],
      "cls": "power3v3",
-     "primary": "power3v3"
+     "primary": "power3v3",
+     "power": {
+      "rail": "VCC_IO",
+      "states": [
+       "off",
+       "on"
+      ]
+     }
     },
     {
      "pin": 18,
@@ -1989,6 +2017,20 @@
    ]
   }
  ],
+ "power": {
+  "source": "https://power.hardware.libre.computer/?board=roc-rk3328-cc",
+  "steps": [
+   {
+    "walk": "Power-on",
+    "step": "Unplugged"
+   },
+   {
+    "walk": "Power-on",
+    "step": "Plugged in, SoC in reset"
+   }
+  ],
+  "by_label": true
+ },
  "electrical": {
   "source": "RK3328 datasheet v1.1, Table 3-2 (rails) + Table 3-3 (DC)",
   "rails": {

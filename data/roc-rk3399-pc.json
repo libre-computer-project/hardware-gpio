@@ -1476,7 +1476,14 @@
       "VCC_1V8"
      ],
      "cls": "powerlv",
-     "primary": "powerlv"
+     "primary": "powerlv",
+     "power": {
+      "rail": "VCC_1V8",
+      "states": [
+       "off",
+       "x"
+      ]
+     }
     },
     {
      "pin": 17,
@@ -1506,7 +1513,14 @@
       "VCC3V3_SYS"
      ],
      "cls": "power3v3",
-     "primary": "power3v3"
+     "primary": "power3v3",
+     "power": {
+      "rail": "VCC3V3_SYS",
+      "states": [
+       "off",
+       "x"
+      ]
+     }
     },
     {
      "pin": 19,
@@ -1536,7 +1550,14 @@
       "VCC5V_SYS"
      ],
      "cls": "power5v",
-     "primary": "power5v"
+     "primary": "power5v",
+     "power": {
+      "rail": "VCC_SYS",
+      "states": [
+       "off",
+       "x"
+      ]
+     }
     },
     {
      "pin": 21,
@@ -2406,7 +2427,14 @@
       "VCCA3V0_CODEC"
      ],
      "cls": "powerlv",
-     "primary": "powerlv"
+     "primary": "powerlv",
+     "power": {
+      "rail": "VCCA3V0_CODEC",
+      "states": [
+       "off",
+       "off"
+      ]
+     }
     },
     {
      "pin": 17,
@@ -2956,7 +2984,14 @@
       "SYS_12V"
      ],
      "cls": "power12v",
-     "primary": "power12v"
+     "primary": "power12v",
+     "power": {
+      "rail": "SYS_12V",
+      "states": [
+       "off",
+       "x"
+      ]
+     }
     },
     {
      "pin": 4,
@@ -2986,7 +3021,14 @@
       "SYS_12V"
      ],
      "cls": "power12v",
-     "primary": "power12v"
+     "primary": "power12v",
+     "power": {
+      "rail": "SYS_12V",
+      "states": [
+       "off",
+       "x"
+      ]
+     }
     },
     {
      "pin": 6,
@@ -3016,7 +3058,14 @@
       "VCC5V_SYS"
      ],
      "cls": "power5v",
-     "primary": "power5v"
+     "primary": "power5v",
+     "power": {
+      "rail": "VCC_SYS",
+      "states": [
+       "off",
+       "x"
+      ]
+     }
     },
     {
      "pin": 8,
@@ -3046,7 +3095,14 @@
       "VCC5V_SYS"
      ],
      "cls": "power5v",
-     "primary": "power5v"
+     "primary": "power5v",
+     "power": {
+      "rail": "VCC_SYS",
+      "states": [
+       "off",
+       "x"
+      ]
+     }
     },
     {
      "pin": 10,
@@ -3442,7 +3498,14 @@
       "SYS_12V"
      ],
      "cls": "power12v",
-     "primary": "power12v"
+     "primary": "power12v",
+     "power": {
+      "rail": "SYS_12V",
+      "states": [
+       "off",
+       "x"
+      ]
+     }
     },
     {
      "pin": 6,
@@ -3457,11 +3520,32 @@
       "SYS_12V"
      ],
      "cls": "power12v",
-     "primary": "power12v"
+     "primary": "power12v",
+     "power": {
+      "rail": "SYS_12V",
+      "states": [
+       "off",
+       "x"
+      ]
+     }
     }
    ]
   }
  ],
+ "power": {
+  "source": "https://power.hardware.libre.computer/?board=roc-rk3399-pc",
+  "steps": [
+   {
+    "walk": "Power-on",
+    "step": "Unplugged"
+   },
+   {
+    "walk": "Power-on",
+    "step": "Plugged in, SoC in reset"
+   }
+  ],
+  "by_label": true
+ },
  "electrical": {
   "source": "RK3399 datasheet v1.8, \u00a72.7 Power supply for IO (domain modes) + Table 3-2 Recommended operating conditions (rails) + Table 3-3 DC Characteristics",
   "rails": {

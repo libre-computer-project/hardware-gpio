@@ -1267,7 +1267,10 @@ function renderPower(p) {
   const spec = board.power;
   if (!p.power || !spec || !Array.isArray(spec.steps)) return "";
   let html = `<h4 class="elec-head" title="Source: ${esc(spec.source)}">Power</h4>`;
-  html += `<p class="muted elec-note">On rail <b>${esc(p.power.rail)}</b>. ` +
+  /* A tree read from the drawing names no connector pins; there the pin is
+     on the rail its board signal is named for, and the panel says so. */
+  html += `<p class="muted elec-note">On rail <b>${esc(p.power.rail)}</b>` +
+    (spec.by_label ? " (the rail its board signal is named for)" : "") + ". " +
     `<a href="${esc(spec.source)}" target="_blank" rel="noopener">The board's power tree</a> ` +
     "gives its state at each step:</p>";
   html += '<table class="mux-table power-table"><tr><th>Walk</th><th>Step</th><th>Rail</th></tr>';

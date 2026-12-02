@@ -47,7 +47,14 @@
       "5V"
      ],
      "cls": "power5v",
-     "primary": "power5v"
+     "primary": "power5v",
+     "power": {
+      "rail": "VCC5V",
+      "states": [
+       "off",
+       "off"
+      ]
+     }
     },
     {
      "pin": 3,
@@ -122,7 +129,14 @@
       "5V"
      ],
      "cls": "power5v",
-     "primary": "power5v"
+     "primary": "power5v",
+     "power": {
+      "rail": "VCC5V",
+      "states": [
+       "off",
+       "off"
+      ]
+     }
     },
     {
      "pin": 5,
@@ -1739,7 +1753,14 @@
       "3.3V"
      ],
      "cls": "power3v3",
-     "primary": "power3v3"
+     "primary": "power3v3",
+     "power": {
+      "rail": "VDDIO_AO3.3V",
+      "states": [
+       "off",
+       "on"
+      ]
+     }
     }
    ]
   },
@@ -1938,11 +1959,32 @@
       "5V"
      ],
      "cls": "power5v",
-     "primary": "power5v"
+     "primary": "power5v",
+     "power": {
+      "rail": "VCC5V",
+      "states": [
+       "off",
+       "off"
+      ]
+     }
     }
    ]
   }
  ],
+ "power": {
+  "source": "https://power.hardware.libre.computer/?board=aml-s905x-cc",
+  "steps": [
+   {
+    "walk": "Power-on",
+    "step": "Unplugged"
+   },
+   {
+    "walk": "Power-on",
+    "step": "Plugged in, SoC in reset"
+   }
+  ],
+  "by_label": true
+ },
  "electrical": {
   "source": "S905X Datasheet, Revision 02 (2025-02-17), chapter 9 Absolute Maximum Ratings, chapter 10 Recommended Operating Conditions, chapter 12 DC Electrical Characteristics (12.1 Normal GPIO Specifications, 12.2 Open Drain GPIO Specifications).",
   "pad_types": {
