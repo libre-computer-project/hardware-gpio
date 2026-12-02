@@ -1347,8 +1347,12 @@ function renderElectrical(p) {
   if (e && e.direction) rows.push(["Direction", DIRECTION[e.direction] || e.direction]);
   if (e && (e.io_reset || e.pupd_reset)) {
     const st = e.io_reset ? (RESET_STATE[e.io_reset] || e.io_reset) : null;
+    /* a pull measured on this SoC's silicon replaces the datasheet's; say both */
+    const pull = e.pupd_reset && e.pupd_silicon
+      ? `${e.pupd_reset} (measured on silicon${e.pupd_book ? `; the datasheet says ${e.pupd_book}` : ""})`
+      : e.pupd_reset;
     rows.push(["At reset",
-      [st, e.pupd_reset].filter(Boolean).join(", ")]);
+      [st, pull].filter(Boolean).join(", ")]);
   }
   if (e && e.pull_capability) {
     /* sunxi publishes what the pad CAN be pulled to, which is not the same

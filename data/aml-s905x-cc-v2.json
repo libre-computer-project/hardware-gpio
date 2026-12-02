@@ -254,9 +254,11 @@
       "pad_type": "DIO_3mA",
       "dc_family": "DIO_xmA",
       "direction": "I/O",
-      "pupd_reset": "pull-up",
+      "pupd_reset": "pull-down",
       "drive": "3mA",
-      "domain": "VDDIO_DV_CLK"
+      "domain": "VDDIO_DV_CLK",
+      "pupd_silicon": true,
+      "pupd_book": "pull-up"
      }
     },
     {
